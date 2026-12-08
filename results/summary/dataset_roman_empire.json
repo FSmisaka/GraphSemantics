@@ -1,0 +1,21 @@
+{
+  "dataset": "roman_empire",
+  "nodes": 22662,
+  "input_dimensions": 300,
+  "classes": 18,
+  "split": "official-0",
+  "raw_edges": 32927,
+  "raw_self_loops": 0,
+  "course_edges": 65854,
+  "model_edges": 65854,
+  "split_sizes": {
+    "train": 11331,
+    "val": 5665,
+    "test": 5666
+  },
+  "average_degree": 2.905921807430942,
+  "isolates": 0,
+  "homophily": 0.04689160871017706,
+  "adjusted_homophily": -0.04675775204850302,
+  "li": 0.11014423628109131
+}

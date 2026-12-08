@@ -1,0 +1,47 @@
+{
+  "experiment": "e33",
+  "variant": "graphsage-noise0.75",
+  "dataset": "history",
+  "split": "randomstate-42-60-20-20",
+  "dataset_version": "2911310377093c6a",
+  "model": "graphsage",
+  "seed": 44,
+  "deterministic": false,
+  "epochs": 300,
+  "patience": 50,
+  "params": {
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "lr": 0.005,
+    "dropout": 0.3,
+    "weight_decay": 0.0
+  },
+  "tuning_id": "d99e2195997f5c13",
+  "environment": {
+    "python": "3.11.16",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "device": "mps",
+    "torch_threads": 4,
+    "cuda": null,
+    "packages": {
+      "torch": "2.15.0",
+      "torch-geometric": "2.8.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "huggingface-hub": "0.36.2"
+    }
+  },
+  "optimizer": "Adam",
+  "smoke": false,
+  "features": "standardized-gaussian-mix-v1",
+  "graph": "original",
+  "perturbation": {
+    "strength": 0.75,
+    "seed": 2044
+  }
+}

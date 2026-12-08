@@ -1,0 +1,41 @@
+{
+  "e11": {
+    "expected": 21,
+    "observed": 21,
+    "missing": [],
+    "unexpected": []
+  },
+  "e12": {
+    "expected": 27,
+    "observed": 27,
+    "missing": [],
+    "unexpected": []
+  },
+  "e22": {
+    "expected": 36,
+    "observed": 36,
+    "missing": [],
+    "unexpected": []
+  },
+  "e32": {
+    "expected": 6,
+    "observed": 6,
+    "missing": [],
+    "unexpected": []
+  },
+  "e33": {
+    "expected": 30,
+    "observed": 30,
+    "missing": [],
+    "unexpected": []
+  },
+  "e32_normalized": {
+    "expected": 6,
+    "observed": 6,
+    "missing": [],
+    "unexpected": []
+  },
+  "e31": {
+    "tested": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "dataset": "history",
+  "nodes": 41551,
+  "input_dimensions": 768,
+  "classes": 12,
+  "split": "randomstate-42-60-20-20",
+  "raw_edges": 358574,
+  "raw_self_loops": 0,
+  "course_edges": 503180,
+  "model_edges": 503180,
+  "split_sizes": {
+    "train": 24930,
+    "val": 8310,
+    "test": 8311
+  },
+  "label_names": [
+    "World",
+    "Americas",
+    "Asia",
+    "Military",
+    "Europe",
+    "Russia",
+    "Africa",
+    "Ancient Civilizations",
+    "Middle East",
+    "Historical Study & Educational Resources",
+    "Australia & Oceania",
+    "Arctic & Antarctica"
+  ],
+  "split_class_counts": {
+    "train": [
+      4153,
+      13938,
+      551,
+      3211,
+      2044,
+      39,
+      145,
+      431,
+      171,
+      187,
+      58,
+      2
+    ],
+    "val": [
+      1385,
+      4731,
+      161,
+      1045,
+      627,
+      14,
+      54,
+      151,
+      63,
+      60,
+      19,
+      0
+    ],
+    "test": [
+      1357,
+      4699,
+      164,
+      1048,
+      689,
+      11,
+      51,
+      165,
+      46,
+      60,
+      19,
+      2
+    ]
+  },
+  "missing_descriptions": 0,
+  "missing_titles": 0,
+  "average_degree": 12.1099371856273,
+  "isolates": 0,
+  "homophily": 0.6397511824794309,
+  "adjusted_homophily": 0.5185748740684848,
+  "li": 0.3223798848146947
+}

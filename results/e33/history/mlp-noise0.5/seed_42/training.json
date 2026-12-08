@@ -1,0 +1,14 @@
+{
+  "best_epoch": 49,
+  "validation": {
+    "loss": 0.6253206729888916,
+    "accuracy": 0.8022864019253911,
+    "macro_f1": 0.3623246564603582,
+    "n": 8310,
+    "correct": 6667,
+    "invalid_rate": 0.0
+  },
+  "epochs_completed": 99,
+  "training_seconds": 2.7143091668840498,
+  "config_id": "8af90ca71e7bdb72"
+}

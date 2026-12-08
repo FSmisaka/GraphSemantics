@@ -1,0 +1,2 @@
+strategy,split,scope,inference_seconds,mps_driver_allocated_bytes_after,accuracy,macro_f1,n,correct,invalid_rate,mean_input_tokens,mean_output_tokens
+definition,test,subset,279.54851903789677,5119950848,0.089,0.05855321612407725,1000,89,0.0,474.46,2.304

@@ -1,0 +1,62 @@
+[
+  {
+    "node_id": 21444,
+    "label": 0,
+    "category": "World"
+  },
+  {
+    "node_id": 22550,
+    "label": 1,
+    "category": "Americas"
+  },
+  {
+    "node_id": 38288,
+    "label": 2,
+    "category": "Asia"
+  },
+  {
+    "node_id": 29145,
+    "label": 3,
+    "category": "Military"
+  },
+  {
+    "node_id": 37491,
+    "label": 4,
+    "category": "Europe"
+  },
+  {
+    "node_id": 6870,
+    "label": 5,
+    "category": "Russia"
+  },
+  {
+    "node_id": 38549,
+    "label": 6,
+    "category": "Africa"
+  },
+  {
+    "node_id": 29297,
+    "label": 7,
+    "category": "Ancient Civilizations"
+  },
+  {
+    "node_id": 37342,
+    "label": 8,
+    "category": "Middle East"
+  },
+  {
+    "node_id": 29387,
+    "label": 9,
+    "category": "Historical Study & Educational Resources"
+  },
+  {
+    "node_id": 20896,
+    "label": 10,
+    "category": "Australia & Oceania"
+  },
+  {
+    "node_id": 36014,
+    "label": 11,
+    "category": "Arctic & Antarctica"
+  }
+]

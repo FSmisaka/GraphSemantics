@@ -1,0 +1,12 @@
+{
+  "seed": 1044,
+  "strength": 0.25,
+  "target_swaps": 62898,
+  "successful_swaps": 62898,
+  "attempts": 65474,
+  "attempt_cap": 7547700,
+  "original_edge_fraction": 0.6082912675384554,
+  "unique_edges": 251590,
+  "target_met": true,
+  "dataset_version": "2911310377093c6a"
+}

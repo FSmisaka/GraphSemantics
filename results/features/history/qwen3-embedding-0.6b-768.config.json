@@ -1,0 +1,44 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "devices": {
+    "cpu": "float32",
+    "mps": "float16",
+    "cuda": "bfloat16"
+  },
+  "pooling": "last non-padding token",
+  "dimensions": 768,
+  "normalize": "L2 after truncation",
+  "max_length": 128,
+  "batch_size": 32,
+  "cache_batches": 16,
+  "bucket_lengths": true,
+  "length_bucket_multiple": 16,
+  "smoke_size": 32,
+  "instruction": "",
+  "precision": "float16",
+  "environment": {
+    "python": "3.11.16",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "device": "mps",
+    "torch_threads": 4,
+    "cuda": null,
+    "packages": {
+      "torch": "2.15.0",
+      "torch-geometric": "2.8.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "huggingface-hub": "0.36.2"
+    }
+  },
+  "model_path": "/Users/york/Desktop/1st_year_master_1st_sem/ML/homework/PJ2/Qwen3/Qwen3-Embedding-0.6B",
+  "dataset_version": "2911310377093c6a",
+  "input_format": "Title: {title}\nDescription: {description}",
+  "truncation": "right",
+  "smoke": false
+}

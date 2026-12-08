@@ -1,0 +1,12 @@
+{
+  "hidden_dim": 128,
+  "num_layers": 2,
+  "lr": 0.005,
+  "dropout": 0.3,
+  "weight_decay": 0.0005,
+  "best_epoch": 165,
+  "epochs_completed": 215,
+  "val_accuracy": 0.6568402471315092,
+  "val_macro_f1": 0.5068389165170606,
+  "training_seconds": 1.703206666978076
+}

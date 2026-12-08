@@ -1,0 +1,92 @@
+{
+  "split": "val",
+  "strategy": "zero",
+  "batch_size": 8,
+  "replayed_node_ids": [
+    73,
+    79,
+    94,
+    160,
+    184,
+    232,
+    270,
+    275,
+    318,
+    337,
+    371,
+    398,
+    442,
+    472,
+    502,
+    510
+  ],
+  "cached_and_standard_batch_identical": true,
+  "single_sample_checked": [
+    73,
+    79,
+    318,
+    337
+  ],
+  "single_sample_outputs_identical": true,
+  "all_saved_true_labels_match_raw_csv": true,
+  "all_saved_catalog_entries_match_raw_csv": true,
+  "predicted_category_counts": {
+    "0": 2,
+    "3": 49,
+    "5": 2,
+    "6": 1,
+    "7": 221,
+    "8": 1,
+    "9": 723,
+    "11": 1
+  },
+  "enhanced_prompts": {
+    "definition": {
+      "standard_batch_outputs_identical": true,
+      "replayed_node_ids": [
+        73,
+        79,
+        94,
+        160,
+        184,
+        232,
+        270,
+        275
+      ],
+      "predicted_category_counts": {
+        "1": 66,
+        "2": 5,
+        "3": 37,
+        "5": 189,
+        "6": 8,
+        "7": 305,
+        "8": 4,
+        "9": 93,
+        "10": 85,
+        "11": 208
+      }
+    },
+    "fewshot": {
+      "standard_batch_outputs_identical": true,
+      "replayed_node_ids": [
+        73,
+        79,
+        94,
+        160,
+        184,
+        232,
+        270,
+        275
+      ],
+      "predicted_category_counts": {
+        "4": 4,
+        "5": 6,
+        "7": 2,
+        "8": 1,
+        "9": 2,
+        "10": 711,
+        "11": 274
+      }
+    }
+  }
+}

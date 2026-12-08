@@ -1,0 +1,14 @@
+{
+  "strategy": "fewshot",
+  "split": "val",
+  "scope": "subset",
+  "inference_seconds": 289.9849422473926,
+  "mps_driver_allocated_bytes_after": 7302037504,
+  "accuracy": 0.004,
+  "macro_f1": 0.008130081300813009,
+  "n": 1000,
+  "correct": 4,
+  "invalid_rate": 0.0,
+  "mean_input_tokens": 1244.1,
+  "mean_output_tokens": 2.985
+}

@@ -1,0 +1,29 @@
+\paragraph{全测试集的表征对照。}
+在 History 的 8,311 个测试节点上比较 RoBERTa 和 Qwen3-Embedding。两套输入均为 768 维。对同一种架构，固定训练超参数、早停规则和训练种子，原始 RoBERTa 组复用主实验结果。受本机吞吐限制，Qwen3-Embedding-0.6B 使用 FP16、批量 32，并将输入截断至 128 tokens。累计编码 41,551 个节点耗时 28.72 分钟。向量与图按原节点编号对齐。
+
+\begin{table}[H]
+\centering
+\caption{History 全测试集的表征对照。分数单位为 \%，图增益单位为百分点}
+\label{tab:embedding}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+指标 & 输入 & MLP & GraphSAGE & 图增益\\
+\midrule
+\resultrows{semantic}
+\bottomrule
+\end{tabular}
+\end{table}
+
+按种子计算 \(\delta=(\mathrm{GraphSAGE}-\mathrm{MLP})_{\mathrm{Qwen3}}-(\mathrm{GraphSAGE}-\mathrm{MLP})_{\mathrm{RoBERTa}}\)。更换表征后，MLP 的准确率从 81.76\% 提高至 84.50\%，Macro-F1 从 32.56\% 提高至 44.57\%。此时邻居信息的作用随指标而异。准确率的交互效应为 \(-0.75\pm0.22\) 个百分点，Macro-F1 的交互效应为 \(+3.67\pm2.13\) 个百分点。在 Qwen3-Embedding 组，加入图结构后，Russia 和 Australia \& Oceania 的 F1 均值分别由 0.00\% 和 5.93\% 提高至 34.62\% 和 33.02\%。这两类测试样本较少，对总准确率影响有限，对等权类别指标的贡献更大。上述差值描述所用模型和协议下的交互，不直接对应信息冗余。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{semantic_interaction.pdf}
+\caption{两种文本表征在 History 全测试集上的结构增益。误差条为三个训练种子的样本标准差}
+\label{fig:semantic}
+\end{figure}
+
+原始 RoBERTa 的训练节点向量范数中位数为 11.18。将 RoBERTa 向量也归一到单位范数后，固定配置的两种架构在验证集第二轮前后便达到最优准确率，测试表现接近只预测多数类。固定超参数的对照对输入尺度敏感。两套预训练表征还涉及不同的文本组织和截断范围，表中的差异适用于这两条完整的输入流程。
+
+\input{classifier_results.tex}

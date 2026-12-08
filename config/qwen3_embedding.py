@@ -1,0 +1,15 @@
+CONFIG = {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "devices": {"cpu": "float32", "mps": "float16", "cuda": "bfloat16"},
+    "pooling": "last non-padding token",
+    "dimensions": 768,
+    "normalize": "L2 after truncation",
+    "max_length": 512,
+    "batch_size": 32,
+    "cache_batches": 16,
+    "bucket_lengths": False,
+    "length_bucket_multiple": 16,
+    "smoke_size": 32,
+    "instruction": "",
+}

@@ -1,0 +1,12 @@
+{
+  "test": {
+    "accuracy": 0.819,
+    "macro_f1": 0.338205382536454,
+    "n": 1000,
+    "correct": 819,
+    "invalid_rate": 0.0
+  },
+  "split": "test",
+  "scope": "e31-matched",
+  "node_ids": "e31/test_node_ids.json"
+}

@@ -1,0 +1,40 @@
+{
+  "experiment": "e11",
+  "variant": "lp",
+  "dataset": "history",
+  "split": "randomstate-42-60-20-20",
+  "dataset_version": "2911310377093c6a",
+  "model": "lp",
+  "seed": null,
+  "deterministic": true,
+  "epochs": 300,
+  "patience": 50,
+  "params": {
+    "alpha": 0.5,
+    "num_iters": 50
+  },
+  "tuning_id": "43dd6941b72bd352",
+  "environment": {
+    "python": "3.11.16",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "device": "cpu",
+    "torch_threads": 4,
+    "cuda": null,
+    "packages": {
+      "torch": "2.15.0",
+      "torch-geometric": "2.8.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "huggingface-hub": "0.36.2"
+    }
+  },
+  "optimizer": null,
+  "smoke": false,
+  "features": "original",
+  "graph": "original"
+}

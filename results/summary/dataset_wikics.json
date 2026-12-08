@@ -1,0 +1,21 @@
+{
+  "dataset": "wikics",
+  "nodes": 11701,
+  "input_dimensions": 300,
+  "classes": 10,
+  "split": "official-0",
+  "raw_edges": 297110,
+  "raw_self_loops": 601,
+  "course_edges": 431726,
+  "model_edges": 431206,
+  "split_sizes": {
+    "train": 580,
+    "val": 1769,
+    "test": 5847
+  },
+  "average_degree": 36.852063926160156,
+  "isolates": 337,
+  "homophily": 0.6543229917951049,
+  "adjusted_homophily": 0.5790272319550918,
+  "li": 0.3691556404877835
+}

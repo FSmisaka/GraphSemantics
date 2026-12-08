@@ -1,0 +1,4 @@
+strategy,split,scope,inference_seconds,mps_driver_allocated_bytes_after,accuracy,macro_f1,n,correct,invalid_rate,mean_input_tokens,mean_output_tokens
+zero,val,subset,285.5167930375319,4406919168,0.032,0.02509418824872209,1000,32,0.0,288.1,2.001
+definition,val,subset,274.4200650351122,5153505280,0.077,0.09042256168692948,1000,77,0.0,476.1,2.293
+fewshot,val,subset,289.9849422473926,7302037504,0.004,0.008130081300813009,1000,4,0.0,1244.1,2.985

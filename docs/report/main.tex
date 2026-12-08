@@ -1,0 +1,272 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2024}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
+\makeatletter
+\input{c70gbsn.fd}
+\DeclareFontShape{C70}{gbsn}{b}{n}{<->ssub*gbsn/bx/n}{}
+\makeatother
+\usepackage{microtype,booktabs,amsmath,amssymb,graphicx,caption,float}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\DeclareCaptionLabelSeparator{twospace}{\ \ }
+\captionsetup{font=normalsize,labelfont=bf,skip=4pt,labelsep=twospace}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\graphicspath{{../../results/figures/}}
+\makeatletter
+\newcommand{\resultrows}[1]{\@@input ../../results/summary/latex/#1.tex }
+\makeatother
+\resultrows{versions}
+
+\linespread{1.15}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\renewenvironment{abstract}
+  {\vskip 0.075in\centerline{\large 摘要}\vspace{0.5ex}\begin{quote}}
+  {\par\end{quote}\vskip 1ex}
+\makeatletter
+\renewcommand{\@noticestring}{}
+\makeatother
+\title{图结构与节点分类\\基于节点特征、结构信息与文本语义的实证研究}
+\author{\textmd{王羿珧\;（学号 2026211232）}}
+
+\begin{document}
+\begin{CJK}{UTF8}{gbsn}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\maketitle
+
+\section{引言}
+
+节点分类根据部分已标注节点推断同图中其余节点的类别。边的含义取决于网络的来源。WikiCS 的超链接连起计算机科学相关的百科页面\cite{wikics}。Roman-empire 将百科文章中词语的相邻关系和句法依赖连成图，标签是词性，相邻动词和名词既可能语法关系紧密，又往往属于不同类别\cite{roman}。History 的边来自书籍共购或共同浏览，分类标签对应书籍主题\cite{cstag}。原始节点向量已经含有文本信息。
+
+本文考察三个问题。RQ1 比较自身特征、训练标签沿边传播和邻居特征各自的分类能力，并控制模型容量考察邻居特征的增量。RQ2 利用类别连接统计和保持度数的重连，检验边的具体端点是否影响预测。RQ3 在 History 上更换文本表征，比较有图与无图模型之间的性能差。最后按 MLP 置信度和预测变化拆解图增益，检查总体均值掩盖的节点差异。
+
+\section{方法}
+
+\subsection{节点特征、标签传播与消息传递}
+
+MLP 对每个节点独立应用线性变换。隐藏层依次使用 ReLU 和 Dropout，末层输出类别 logits。单层设置是线性分类器。模型输入只有节点自身的向量。
+
+对无向、去重、无自环的图，记 \(P=D^{-1}A\)。零度节点对应全零行。LP 仅把训练标签写入 \(Y_{\mathrm{tr}}\) 的 one-hot 行，其余为零。参照标签传播与软重启传播的思路\cite{zhu,zhou}，本文以行归一化算子迭代
+\begin{equation}
+F^{(0)}=Y_{\mathrm{tr}},\qquad
+F^{(t+1)}=\alpha PF^{(t)}+(1-\alpha)Y_{\mathrm{tr}} .
+\end{equation}
+每轮重加种子标签。训练节点的分数可以改变。经过验证集选定的 \(T\) 轮后取分数最大的类别。若某行仍全零，回退到训练集多数类，票数并列时选最小类别编号。
+
+GraphSAGE 采用自行实现的均值聚合层\cite{sage}。第 \(\ell\) 层对邻居表示取均值 \(m_i^{(\ell)}\)，节点自身和邻居各有一套线性权重：
+\begin{equation}
+h_i^{(\ell+1)}=W_s^{(\ell)} h_i^{(\ell)}+W_n^{(\ell)}m_i^{(\ell)}+b^{(\ell)},
+\qquad m_i^{(\ell)}=(PH^{(\ell)})_i.
+\end{equation}
+自身分支保留中心节点的信息。邻居平均通过稀疏乘法或分组加总完成，首层的 \(PX\) 可缓存。隐藏层使用 ReLU 和 Dropout，末层输出 logits。模型全图训练，无额外自环或层归一化。
+
+\subsection{冻结的 Qwen3 分类与文本编码}
+
+分类器读取英文提示词，其中包含实际类别编号与名称，书籍标题和简介放在独立数据区。比较类别名称、增加类别定义、增加类别定义及每类一条训练示例三种策略。示例按训练集 RoBERTa 向量的类内中心邻近度选取。类别定义以训练样例和目录名称为依据，指令要求只返回整数类别编号。推理使用非思考模板、左填充及贪心解码\cite{qwen}。解析只读新生成 token，不能解析为合法编号的输出按错判计算。
+
+特征提取器读取 \texttt{Title:} 与 \texttt{Description:} 两个字段，沿用 Qwen3-Embedding 的末 token 池化方案\cite{qwenemb}。取前 768 个坐标后做 \(L_2\) 归一化，按原节点编号缓存。两个 Qwen3 模型都冻结参数。直接分类依赖预训练知识与提示词，文本编码后的 MLP 和 GraphSAGE 则仍在训练节点标签上拟合。
+
+\section{实验设置}
+
+\subsection{数据与划分}
+
+\begin{table}[H]
+\centering
+\caption{数据集规模及官方实验划分。边数按课程口径双向计数}
+\label{tab:data}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+数据集 & 节点 & 边 & 维数 & 类别 & 训练 / 验证 / 测试\\
+\midrule
+\resultrows{datasets}
+\bottomrule
+\end{tabular}
+\end{table}
+
+WikiCS 使用官方第 0 组训练和验证掩码及固定测试掩码，停止掩码未加入训练。Roman-empire 同样取官方第 0 组。History 以 NumPy \texttt{RandomState(42)} 生成全节点排列，顺次取前 60\%、接下来的 20\% 和剩余节点。三个数据集都先无向化并合并重边。按表~\ref{tab:data} 核对边数后，WikiCS 另移除 520 条不同的自环，实际使用 431,206 条有向边。
+
+History 的发布脚本按 CSV 原始顺序生成 RoBERTa 特征\cite{cstag,roberta}。校验原始 CSV 的第 \(i\) 行确实具有 \texttt{node\_id} \(i\) 后，以该编号对齐标签、边、标题与简介。基础实验保留发布向量和原始尺度。表~\ref{tab:classes} 给出标签映射及分布。Americas 占测试集的 56.54\%，Arctic \& Antarctica 的验证样本数为零。
+
+\begin{table}[H]
+\centering
+\caption{History 类别映射、各划分的样本数及 E1.1 分类别平均 F1（\%）}
+\label{tab:classes}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+ID & 类别 & 训练 & 验证 & 测试 & MLP & GraphSAGE\\
+\midrule
+\resultrows{history_classes}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{训练、调参与指标}
+
+神经网络在 Apple M4 Pro 的 MPS 设备上训练，LP 在 CPU 上执行，机器配有 24\,GB 统一内存。环境为 Python \PythonVersion、PyTorch \TorchVersion、PyG \PygVersion、scikit-learn \SklearnVersion{} 和 Transformers \TransformersVersion。训练只用训练掩码内的标签计算 Adam 交叉熵。全图特征与边可参与前向传播，验证标签只用于选择超参数和停止轮次。每轮结束在评估模式记录训练和验证指标，最多 300 轮，验证准确率连续 50 轮未超过历史最高值即停止，并列时保存较早轮次。先在种子 42 上调参，锁定后以 42、43、44 分别训练。三个种子共用同一划分。
+
+\begin{table}[H]
+\centering
+\caption{以验证准确率选择的超参数和 LP 测试回退率}
+\label{tab:tune}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+数据集 & 模型 & 超参数 & 验证 Acc. (\%) & 回退 (\%)\\
+\midrule
+\resultrows{tuning}
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:tune} 的神经网络配置依次为层数、学习率和权重衰减。基础配置取两层、学习率 \(0.005\)、权重衰减 \(5\times10^{-4}\)，隐藏维数固定为 128，Dropout 固定为 0.3。验证时分别单独改为一层、学习率 \(0.001\) 或零权重衰减，共四种配置。LP 的列为 \(\alpha/T\)，验证搜索覆盖 \(\alpha\in\{0.5,0.8,0.95,0.99\}\) 与 \(T\in\{10,20,50,100\}\)，对同一 \(\alpha\) 复用迭代历史。
+
+Accuracy 按样本计正确比例，Macro-F1 先算所有类别的 F1 再等权平均，无定义的 F1 记零。除确定性的 LP 外，报告训练种子间均值和样本标准差。图增益定义为相同测试节点上 GraphSAGE 减 MLP 的配对差，以百分点计。条件互信息 \(I(Y;Z\mid X)\) 可描述在给定自身 \(X\) 后邻居特征 \(Z\) 所含的信息。本文的模型性能差受模型、尺度和训练协议影响，不能直接估计这一信息量。
+
+\section{结果与分析}
+
+\subsection{RQ1：图结构能补充什么？}
+
+\begin{table}[H]
+\centering
+\caption{E1.1 全测试集表现。推理时间为全图一次前向的均值，LP 时间含邻接归一化与传播}
+\label{tab:main}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+数据集 & 模型 & Accuracy (\%) & Macro-F1 (\%) & 拟合 (s) & 推理 (ms)\\
+\midrule
+\resultrows{main}
+\bottomrule
+\end{tabular}
+\end{table}
+
+相对 MLP，GraphSAGE 在 WikiCS、Roman-empire 和 History 的准确率分别提高 6.89、12.59 和 1.99 个百分点，Macro-F1 分别提高 7.95、19.99 和 3.36 个百分点。在 WikiCS 上，少量训练标签已能沿边传出类别信号。Roman-empire 的 LP 在无回退的情况下只达到 8.01\% 准确率，说明标签几乎处处可达，但沿边复制类似类别的假设不适合该词性图。History 的 LP 准确率略低于 GraphSAGE，Macro-F1 却领先约 9.65 个百分点，因而不能以准确率排名替代对各类别的比较。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{learning_curves_history.pdf}
+\caption{History 学习曲线。神经网络使用种子 42，LP 画至验证集选定的第 50 轮}
+\label{fig:learn}
+\end{figure}
+
+图~\ref{fig:learn} 中神经网络的最佳验证轮次在训练上限附近，说明 300 轮限制在 History 上有约束。LP 在传播若干轮后变化变小，训练标签反复进入迭代，因此训练曲线不能用于估计泛化能力。其验证集准确率用于选 \(T\)，传播本身没有梯度损失。
+
+\begin{table}[H]
+\centering
+\caption{E1.2 自身与邻居特征消融，报告均值与样本标准差}
+\label{tab:ablation}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+数据集 & 输入 & Accuracy (\%) & Macro-F1 (\%)\\
+\midrule
+\resultrows{ablation}
+\bottomrule
+\end{tabular}
+\end{table}
+
+E1.2 对同一个 MLP 分别输入 \([X,0]\)、\([0,PX]\)、\([X,PX]\)。三者的输入维数、初始化形状及训练策略一致。被置零的分支没有有效输入，因此相同名义参数量并不保证相同的有效容量。邻居向量只聚合一次，避免多跳把中心特征带回。表~\ref{tab:ablation} 区分了单独使用邻居与已有自身特征时再加入邻居这两种情形。Roman-empire 上邻居特征单独较弱，与自身特征合用后却有明显改善，这符合邻居词形与句法位置能帮助区分当前词性的一种解释。History 仅用邻居特征就达到 80.68\% 准确率，但在已有自身特征的基础上联合两者只增加 2.06 个百分点。WikiCS 对应的增量为 6.31 个百分点，Roman-empire 为 10.30 个百分点。
+
+\subsection{RQ2：边的具体连接何时有用？}
+
+记 \(p_{ab}\) 为双向计数且排除自环后的边端标签联合分布。调整同配率用度加权类别比例扣除随机配对下的同类基准\cite{li}。
+\[
+q_a=\sum_b p_{ab},\quad h=\sum_a p_{aa},\quad h_{\mathrm{adj}}=\frac{h-\sum_a q_a^2}{1-\sum_a q_a^2},
+\quad
+\mathrm{LI}=\frac{I(Y_i;Y_j)}{H(Y_i)}.
+\]
+类别条件连接矩阵为 \(C_{ab}=p_{ab}/q_a\)。图~\ref{fig:compat} 的非对角区域展示异类邻接模式。结构统计在方案锁定后计算，真实边端标签只用于描述。
+
+\begin{table}[H]
+\centering
+\caption{无自环模型图的结构统计}
+\label{tab:graph}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+数据集 & 平均度 & 孤立节点 & 同配率 & 调整同配率 & LI\\
+\midrule
+\resultrows{graph_stats}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{label_compatibility.pdf}
+\caption{类别条件连接概率。横轴为邻居类别，纵轴为中心类别}
+\label{fig:compat}
+\end{figure}
+
+重连实验从两条不共享端点的边随机交换端点，拒绝重复边与自环。每个节点的度数保持不变，交换不读取标签或特征。对 \(M\) 条唯一无向边，同一扰动种子沿同一序列在 \(rM\) 次成功交换的位置取图，\(r\) 从 0 到 1，每隔 0.25 取一档。\(r=1\) 表示成功交换次数等于边数，部分原边仍可能保留。重连后按原图锁定的配置重新训练 GraphSAGE。训练种子 42、43、44 与扰动种子 1042、1043、1044 一一配对，误差条同时包含训练和重连的随机性。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{rewire.pdf}
+\caption{保持度数重连后 GraphSAGE 的测试性能及其相对 MLP 的差值}
+\label{fig:rewire}
+\end{figure}
+
+Roman-empire 的同配率只有 0.047，但 LI 为 0.110，异类边也有稳定的标签连接模式。重连到 \(r=1\) 时，其同配率升至 0.085，LI 降至 0.003，GraphSAGE 准确率从 77.78\% 降至 64.33\%，低于 MLP 约 0.86 个百分点。同配率和模型性能在这里方向相反，单看同类边比例会遗漏对词性预测有用的连接。WikiCS 和 History 高强度重连后的图增益也转为负值。三个图在这一档只保留约 13\%--17\% 的原始边，各扰动种子均完成规定交换数。
+保持度数只能排除度向量变化这一解释。重连也改变了邻域组成、路径与局部连接，降幅不宜全部归给同配率。LI 描述边端标签的依赖，对邻居特征可以怎样被模型利用没有直接保证。从三个图得到的比较也不足以建立跨数据集的普遍关系。
+
+\subsection{RQ3：文本表征会替代邻居信息吗？}
+
+\input{language_results.tex}
+
+History 的噪声对照使用训练节点的均值和标准差对全图特征做逐维标准化，再按 \(\sqrt{1-\lambda}X_{\mathrm{std}}+\sqrt{\lambda}\epsilon\) 混入独立高斯噪声。固定每个种子的噪声矩阵，两种架构使用同一输入，原图和超参数保持不变。无噪声的标准化基线和 E1.1 分开训练。随着 \(\lambda\) 从 0 增至 0.75，两种模型的绝对准确率均下降，图增益却从 1.30 增至 4.92 个百分点。独立噪声的部分波动可在邻居平均时抵消，但改善幅度也取决于邻域所含的任务信号。完全换成随机特征后，GraphSAGE 的准确率仍为 72.13\%，高于 MLP 的 55.67\%。传导设置允许模型通过随机向量的邻域组合区分拓扑位置；这一结果不能归为文本语义恢复。
+
+\subsection{节点级纠错与致错}
+
+对每个训练种子，将 MLP 与 GraphSAGE 的测试输出按节点编号配对。由 MLP 最大 softmax 值排序，按等频分成五组，用节点编号处理并列。置信度未经校准。每组样本量在 WikiCS 为 1,169--1,170，在 Roman-empire 为 1,133--1,134，在 History 为 1,662--1,663。
+
+\begin{table}[H]
+\centering
+\caption{同一节点的预测变化。各类计数为三轮均值，括号内为测试集占比（\%）}
+\label{tab:paired}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+数据集 & 样本数 & 均正确 & 纠错 & 致错 & 均错误 & 净增益 (pp)\\
+\midrule
+\resultrows{paired}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{node_gain.pdf}
+\caption{按 MLP 置信度排序的五组测试节点。误差条是三个训练种子的样本标准差}
+\label{fig:nodes}
+\end{figure}
+
+History 最低置信度组的 MLP 准确率为 45.86\%，其中 17.78\% 的样本被纠正，8.30\% 从正确变为错误，净增益为 9.48 个百分点。中间一组的净增益为负。最高置信度组的原始准确率接近 100\%，可提高的空间很小。置信度分组同时受基线可改善空间影响，组间差值不能单独识别语义质量的影响。
+
+种子 42 的固定抽样给出两种相反情形。书名含 \textit{London Labour and the London Poor} 的书介绍伦敦贫民生活，MLP 以 0.52 的置信度判为 Americas，GraphSAGE 以 0.84 判为真实类别 Europe，两个邻居均为 Europe。另一例 \textit{Tijuana Dreaming} 的简介涉及美墨边界，MLP 以 0.94 判为正确的 Americas，GraphSAGE 以 0.53 判为 World，唯一邻居恰为 World。邻居的真实标签仅用于回看，两例不能证明预测一定由这些标签所代表的邻居信息引起。
+
+在表~\ref{tab:classes} 中，两种神经网络对 Americas 的平均 F1 均超过 92\%，但对 Russia、Africa、Australia \& Oceania 等类均为零。GraphSAGE 提高了 Ancient Civilizations 的 F1，少数类整体仍然难辨。类别样本数和分类别表现一起解释了 History 准确率和 Macro-F1 的差距。
+
+\section{总结}
+
+三个数据集都能从图与自身特征的结合中获益，但有效的结构信号并不相同。Roman-empire 上邻居特征单独预测较弱，接入自身特征后贡献更大。标签传播失败和保度数重连降分表明，边的用途不能只按同类相连的比例判断。History 的净增益较小，逐节点结果显示图模型仍纠正和引入了不少错误。对固定表征，可尝试用验证集学习何时应降低邻居权重，并以分类别和置信度分组指标验证效果。
+\input{conclusion_semantics.tex}
+本实验使用三个数据集和各自一套固定划分，训练种子反映同一划分内的波动。即使观测到稳定的模型差值，也不宜外推为图结构或文本编码的普适因果效应。
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{CJK}
+\end{document}

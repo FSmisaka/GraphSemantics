@@ -1,0 +1,43 @@
+{
+  "best_epoch": 49,
+  "validation": {
+    "loss": 0.6507002711296082,
+    "accuracy": 0.8151498021481063,
+    "macro_f1": 0.771711803457728,
+    "n": 1769,
+    "correct": 1442,
+    "invalid_rate": 0.0
+  },
+  "epochs_completed": 99,
+  "training_seconds": 0.4920231248252094,
+  "config_id": "484bdc0393bbf67e",
+  "test": {
+    "accuracy": 0.7822815118864375,
+    "macro_f1": 0.7492758359102393,
+    "n": 5847,
+    "correct": 4574,
+    "invalid_rate": 0.0
+  },
+  "split": "test",
+  "scope": "full",
+  "inference_seconds": 0.3370925420895219,
+  "evaluation_environment": {
+    "python": "3.11.16",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "device": "mps",
+    "torch_threads": 4,
+    "cuda": null,
+    "packages": {
+      "torch": "2.15.0",
+      "torch-geometric": "2.8.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "transformers": "4.57.6",
+      "accelerate": "1.16.0",
+      "huggingface-hub": "0.36.2"
+    }
+  }
+}

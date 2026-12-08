@@ -1,0 +1,10 @@
+{
+  "best_iteration": 100,
+  "training_seconds": 0.43956599989905953,
+  "validation": {
+    "accuracy": 0.08455428067078552,
+    "macro_f1": 0.04169355203735136,
+    "fallback_rate": 0.0
+  },
+  "config_id": "2934ee478c2a58a9"
+}

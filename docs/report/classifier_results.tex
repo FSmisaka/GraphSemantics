@@ -1,0 +1,34 @@
+\paragraph{冻结分类的验证与子集测试。}
+本机使用 Qwen3-1.7B，以 FP16、批量 8 和贪心解码推理，简介上限为 192 tokens，每条最多生成 16 tokens。固定解码规则便于比较策略。用种子 42 从 History 验证集和测试集各无放回抽取 1,000 个节点，先比较三种策略，再以验证准确率选定正式测试用的增强提示词。测试子集事先锁定，所有子集对照使用同一份节点编号。
+
+\begin{table}[H]
+\centering
+\caption{Qwen3-1.7B 在 History 的固定验证子集上比较提示词。输入长度为均值}
+\label{tab:llm-val}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+策略 & 样本数 & Accuracy (\%) & Macro-F1 (\%) & 无效 (\%) & 输入 tokens & 推理 (s)\\
+\midrule
+\resultrows{llm_validation}
+\bottomrule
+\end{tabular}
+\end{table}
+
+类别名称对照的验证准确率为 3.20\%。它把 72.3\% 的验证样本判为 Historical Study \& Educational Resources，另有 22.1\% 判为 Ancient Civilizations。逐条核对了 1,000 条标签及提示词中的类别编号。抽取两批提示词复跑，缓存解码与常规批量解码的输出一致。加入类别定义后，验证准确率提高至 7.70\%，因此锁定这套提示词做测试。少样本提示将 98.5\% 的验证样本划入示例顺序最后的两类。这个模式与顺序偏向相符，还需打乱示例顺序作对照。
+
+\begin{table}[H]
+\centering
+\caption{History 同一组 1,000 个测试节点上的分类结果}
+\label{tab:llm-test}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+方法 & Accuracy (\%) & Macro-F1 (\%)\\
+\midrule
+\resultrows{llm_test}
+\bottomrule
+\end{tabular}
+\end{table}
+
+定义增强在测试子集上的准确率为 8.90\%，Macro-F1 为 5.86\%，无效输出率为 0。平均输入为 474.46 tokens，累计推理耗时 279.55 秒，结束时 MPS 驱动报告的分配量为 4.77\,GiB。1,000 个样本中有 571 个 Americas，分类器只将 50 个样本判为该类。Ancient Civilizations 的真实样本数为 22，模型却给出了 307 次该类预测。这些集中错分表明，输出格式正确并不能保证模型理解课程数据集的目录边界。表~\ref{tab:llm-test} 中，使用任务训练标签的模型在相同节点上均取得较高的准确率和 Macro-F1。冻结分类器依赖预训练和提示词，Qwen3-Embedding 下游模型接受任务监督，二者体现了不同的文本应用方式。

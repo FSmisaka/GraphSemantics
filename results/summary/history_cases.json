@@ -1,0 +1,161 @@
+[
+  {
+    "outcome": "helped",
+    "node_id": 29921,
+    "title": "Surviving The Holocaust: The Tales of Survivors and Victims (The Stories of WWII) (Volume 21)",
+    "description": "Study history, study history. In history lies all the secrets of statecraft. - Winston Churchill By studying our past, we are able to better understand our future. History happened for a reason, and its our job to identify and fascinate our",
+    "true": "World",
+    "mlp": "Military",
+    "graphsage": "World",
+    "mlp_confidence": 0.3487337,
+    "graphsage_confidence": 0.6869472,
+    "neighbor_classes": {
+      "World": 4
+    },
+    "neighbors": [
+      {
+        "node_id": 34,
+        "title": "The Holocaust"
+      },
+      {
+        "node_id": 30429,
+        "title": "I Love You My Child, I'm Abandoning You"
+      },
+      {
+        "node_id": 29924,
+        "title": "Auschwitz &amp; The Holocaust: Eyewitness Accounts from Auschwitz Prisoners &amp; Survivors (The Stories of WWII) (Volume 22)"
+      }
+    ],
+    "llm": "Russia"
+  },
+  {
+    "outcome": "helped",
+    "node_id": 2671,
+    "title": "London Labour and the London Poor (Oxford World's Classics)",
+    "description": "\"Henry Mayhew's \"London Labour and the London Poor\" takes the fascinated and appalled reader deep into the world of the Victorian underclass...It's a book you'll want to keep as well as reread.\"--The Washington Post Henry Mayhew was a journ",
+    "true": "Europe",
+    "mlp": "Americas",
+    "graphsage": "Europe",
+    "mlp_confidence": 0.5233615,
+    "graphsage_confidence": 0.8401073,
+    "neighbor_classes": {
+      "Europe": 2
+    },
+    "neighbors": [
+      {
+        "node_id": 1290,
+        "title": "London Labour and the London Poor (Penguin Classics)"
+      },
+      {
+        "node_id": 36498,
+        "title": "London Labour and the London Poor (Wordsworth Classics of World Literature)"
+      }
+    ]
+  },
+  {
+    "outcome": "helped",
+    "node_id": 35228,
+    "title": "In the House of the Serpent Handler: A Story of Faith and Fleeting Fame in the Age of Social Media",
+    "description": "&ldquo;In the House of the Serpent Handler&#160;unfolds in ways that could not have been predicted. Julia Duin intimately recounts the story of serpent handlers raised in an Appalachian religious tradition where their ritualistic expression",
+    "true": "Americas",
+    "mlp": "World",
+    "graphsage": "Americas",
+    "mlp_confidence": 0.6993123,
+    "graphsage_confidence": 0.5431512,
+    "neighbor_classes": {
+      "Americas": 2
+    },
+    "neighbors": [
+      {
+        "node_id": 17892,
+        "title": "Taking Up Serpents: Snake Handlers of Eastern Kentucky"
+      },
+      {
+        "node_id": 25782,
+        "title": "Days of Fire and Glory: The Rise and Fall of a Charismatic Community"
+      }
+    ]
+  },
+  {
+    "outcome": "hurt",
+    "node_id": 20700,
+    "title": "Tijuana Dreaming: Life and Art at the Global Border",
+    "description": "Josh Kun is a professor in the Annenberg School for Communication and Journalism and the Department of American Studies and Ethnicity at the University of Southern California. He is the author of Audiotopia: Music, Race, and America and coe",
+    "true": "Americas",
+    "mlp": "Americas",
+    "graphsage": "World",
+    "mlp_confidence": 0.942387,
+    "graphsage_confidence": 0.5301581,
+    "neighbor_classes": {
+      "World": 1
+    },
+    "neighbors": [
+      {
+        "node_id": 32802,
+        "title": "The Art of Buddhism: An Introduction to Its History and Meaning"
+      }
+    ]
+  },
+  {
+    "outcome": "hurt",
+    "node_id": 32784,
+    "title": "Religio Medici and Urne-Buriall (New York Review Books Classics)",
+    "description": "The iniquity of oblivion blindly scatters her poppy seed and when wretchedness falls upon us one summers day like snow, all we wish for is to be forgotten. These are the circles Brownes thoughts describe. W. G. Sebald, author ofThe Rings of",
+    "true": "World",
+    "mlp": "World",
+    "graphsage": "Europe",
+    "mlp_confidence": 0.5350866,
+    "graphsage_confidence": 0.55104005,
+    "neighbor_classes": {
+      "World": 1,
+      "Europe": 1
+    },
+    "neighbors": [
+      {
+        "node_id": 1350,
+        "title": "God's Fury, England's Fire: A New History of the English Civil Wars"
+      },
+      {
+        "node_id": 6708,
+        "title": "The Rise and Fall of Adam and Eve"
+      }
+    ]
+  },
+  {
+    "outcome": "hurt",
+    "node_id": 29163,
+    "title": "Operation Market-Garden 1944 (3): The British XXX Corps Missions (Campaign)",
+    "description": "\"...highly recommended due to the excellent organization of the book, the superior writing style of the author, the excellent quality of the illustrations and b&amp;w images, and the thorough coverage of the activities of XXX Corps in Opera",
+    "true": "Europe",
+    "mlp": "Europe",
+    "graphsage": "Military",
+    "mlp_confidence": 0.4384074,
+    "graphsage_confidence": 0.5113515,
+    "neighbor_classes": {
+      "World": 1,
+      "Americas": 57,
+      "Asia": 33,
+      "Military": 255,
+      "Europe": 129,
+      "Africa": 7,
+      "Ancient Civilizations": 13,
+      "Middle East": 5,
+      "Historical Study & Educational Resources": 5,
+      "Australia & Oceania": 4
+    },
+    "neighbors": [
+      {
+        "node_id": 36086,
+        "title": "The naval battles for Guadalcanal 1942: Clash for supremacy in the Pacific (Campaign)"
+      },
+      {
+        "node_id": 29133,
+        "title": "Lake Trasimene 217 BC: Ambush and annihilation of a Roman army (Campaign)"
+      },
+      {
+        "node_id": 38556,
+        "title": "B-26 Marauder Units of the Eighth and Ninth Air Forces (Osprey Combat Aircraft 2)"
+      }
+    ]
+  }
+]

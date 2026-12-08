@@ -1,0 +1,19 @@
+{
+  "strategy": "definition",
+  "model_config_id": "76a8c7df8a3e90de",
+  "validation": {
+    "strategy": "definition",
+    "split": "val",
+    "scope": "subset",
+    "inference_seconds": 274.4200650351122,
+    "mps_driver_allocated_bytes_after": 5153505280,
+    "accuracy": 0.077,
+    "macro_f1": 0.09042256168692948,
+    "n": 1000,
+    "correct": 77,
+    "invalid_rate": 0.0,
+    "mean_input_tokens": 476.1,
+    "mean_output_tokens": 2.293
+  },
+  "diagnostic_winner": "definition"
+}
